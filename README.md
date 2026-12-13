@@ -1,7 +1,7 @@
 # IndustryGuard Gen — défauts industriels localisés par diffusion conditionnelle d'inpainting
 
 Projet du module *IA générative visuelle* (fiche 03), filière IA & Data Engineering.
-Groupe : Ayoub Ouyhia, Anas Laouiej, Aya El Hadad, Habib Bousellam, Safaa Nour.
+Groupe : Ayoub Ouyhia, Anas Laouiej, Aya El Haddad, Habib Bousellam, Safaa Nour.
 
 Un DDPM conditionnel (U-Net, entraîné **depuis zéro**) reçoit une texture saine `x`, un masque `m`
 et génère un défaut **uniquement dans `m`**. On mesure ensuite si ces défauts aident un segmenteur

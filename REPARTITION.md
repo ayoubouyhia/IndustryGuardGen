@@ -8,7 +8,7 @@ depuis **son propre compte GitHub** (commits à son nom).
 |---|---|---|---|
 | **Ayoub Ouyhia** | Coordination, générateur DDPM (U-Net, diffusion, variantes A/B/C, entraînement) | `src/ddpm.py`, `run_all.sh`, `run_chain2.sh`, `outputs/ddpm/` | Method (architecture, variantes), Fig. 2 et 3 |
 | **Anas Laouiej** | Données MVTec AD, partitions figées, masques et défauts procéduraux, contrôle des fuites | `src/download_data.py`, `src/common.py`, `data/splits.json` (régénérable) | Data and Protocol, Tab. I, Fig. 1 |
-| **Aya El Hadad** | Segmenteur aval, protocole d'évaluation (3 graines, seuil sur validation, IC bootstrap) | `src/segment.py`, `run_seg_baselines.sh`, `outputs/seg/`, partie tableaux de `src/analyze.py` | Results — downstream utility, Tab. III et IV, Fig. 7 |
+| **Aya El Haddad** | Segmenteur aval, protocole d'évaluation (3 graines, seuil sur validation, IC bootstrap) | `src/segment.py`, `run_seg_baselines.sh`, `outputs/seg/`, partie tableaux de `src/analyze.py` | Results — downstream utility, Tab. III et IV, Fig. 7 |
 | **Habib Bousellam** | Génération des pools, métriques du générateur (hors masque, diversité, LPIPS), mémorisation, figures | `src/gen.py`, `src/memorization.py`, partie figures de `src/analyze.py`, `outputs/gen/` | Results — generator ablation et memorisation, Tab. II, Fig. 4, 5, 6 |
 | **Safaa Nour** | État de l'art, introduction, discussion/limites/conclusion, fiche de données, relecture | `DATA_CARD.md`, `README.md`, `report/sections/intro.tex`, `report/sections/discussion.tex`, `report/sections/abstract.tex` | Abstract, Introduction, Related Work, Discussion, Limitations, Conclusion |
 
