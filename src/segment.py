@@ -148,7 +148,7 @@ def main():
     ap.add_argument("--gen", default="C")
     ap.add_argument("--ratio", type=float, default=0.5)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--iters", type=int, default=1500)
+    ap.add_argument("--iters", type=int, default=1000)
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--tag", default=None)
     a = ap.parse_args()
