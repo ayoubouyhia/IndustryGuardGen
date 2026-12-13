@@ -30,6 +30,7 @@ outputs/
 report/              article LaTeX (anglais, format IEEE) ; IndustryGuardGen_overleaf.zip à importer dans Overleaf
 IndustryGuardGen_article.pdf  article compilé
 DATA_CARD.md         fiche de données des sorties générées
+REPARTITION.md       répartition du travail entre les 5 membres
 ```
 
 ## Reproduire
