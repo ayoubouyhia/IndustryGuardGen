@@ -75,7 +75,7 @@ def main():
             if v == "C":
                 idx = sim.max(1).indices.numpy()
                 for j in range(3):
-                    r = 2 * ci + (j // 3)
+                    
                     ax[2 * ci, 2 * j].imshow(np.clip(G[j], 0, 1)); ax[2 * ci, 2 * j + 1].imshow(bank[idx[j]])
                     ax[2 * ci + 1, 2 * j].imshow(np.clip(G[24 + j], 0, 1)); ax[2 * ci + 1, 2 * j + 1].imshow(bank[idx[24 + j]])
                 ax[2 * ci, 0].set_ylabel(cat)
