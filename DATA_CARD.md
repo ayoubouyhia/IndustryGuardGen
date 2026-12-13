@@ -14,5 +14,6 @@
 | Masques | procéduraux : traits fins (1–3 polylignes, 1–3 px) ou taches (1–3 polygones, rayon 4–13 px), cf. `src/common.py` |
 | Usage prévu | augmentation de données pour la segmentation de défauts de texture ; recherche et enseignement |
 | Usage non prévu | évaluation de systèmes réels de contrôle qualité ; toute utilisation commerciale (licence NC) ; présentation comme vrais défauts |
-| Limites connues | supervision procédurale (variante P) : le générateur imite l'opérateur procédural, pas de vrais défauts ; résolution 64 px ; défauts parfois faibles ou débordant légèrement du masque (voir métriques hors masque) |
+| Limites connues | supervision procédurale (variante P) : le générateur imite l'opérateur procédural, pas de vrais défauts ; résolution 64 px ; défauts parfois faibles ou débordant légèrement du masque (voir métriques hors masque) ; l'opérateur procédural peut appliquer des teintes colorées (violet, vert) sur la catégorie grid, qui est en niveaux de gris, et le DDPM les reproduit (Fig. 4 de l'article) : ces défauts ne sont pas physiquement plausibles pour une grille métallique |
 | Redistribution | **interdite hors cadre du cours** : les patchs `x` sont dérivés d'images MVTec AD sous licence non commerciale |
+| Responsable | Safaa Nour |
