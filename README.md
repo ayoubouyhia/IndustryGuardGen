@@ -27,6 +27,7 @@ outputs/
   gen/{A,B,C}/       pools générés (.npz) + gen_metrics.json
   seg/<cat>/<cond>/  résultats par graine (.json) + cartes de test
   summary_seg.json   résultats agrégés
+notebooks/           notebook de résultats exécuté (IndustryGuardGen_resultats.ipynb) + script qui le construit
 report/              article LaTeX (anglais, format IEEE) ; IndustryGuardGen_overleaf.zip à importer dans Overleaf
 IndustryGuardGen_article.pdf  article compilé
 DATA_CARD.md         fiche de données des sorties générées
