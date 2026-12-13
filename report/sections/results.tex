@@ -76,7 +76,7 @@ Training data & Pixel AUROC (mean $\pm$ std) & Ensemble pixel AUROC [95\,\% CI] 
 
 \paragraph*{tile} The procedural baseline A is already very strong (pixel AUROC 0.900, ensemble 0.972 [0.965, 0.978], image AUROC 1.000) and \textbf{no condition improves it}: A + DDPM-C is significantly lower in ensemble AUROC (0.941 [0.928, 0.953]) with the same IoU (0.442 vs.\ 0.439). Classical augmentation \emph{hurts} on tile (0.832; IoU 0.300), probably because photometric jitter makes stains and grey strokes less separable from the background. On top of B, DDPM-C at 50\,\% partially recovers IoU (0.358) and ensemble AUROC (0.934 vs.\ 0.924), with overlapping intervals.
 
-\paragraph*{Generator variant} Downstream, the baseline generator DDPM-A is as useful as DDPM-C at equal ratio (grid 0.831 vs.\ 0.789; tile 0.831 vs.\ 0.830, overlapping intervals). The improvements of C on locality and diversity do not translate into a measurable downstream gain within our budget.
+\paragraph*{Generator variant} Downstream, the baseline generator DDPM-A is as useful as DDPM-C at equal ratio (grid 0.831 vs.\ 0.789; tile 0.831 vs.\ 0.830, overlapping intervals). The improvements of C on locality and diversity do not translate into a measurable downstream gain within our budget.  On grid, B + DDPM-A (50\,\%) even reaches the highest per-seed mean (0.831$\pm$0.010) with the lowest variance, so the gain on grid is due to adding diffusion samples on top of classical augmentation rather than to a specific generator variant.
 
 \begin{table}[t]
 \centering\scriptsize
