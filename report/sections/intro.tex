@@ -1,0 +1,21 @@
+\section{Introduction}
+\label{sec:intro}
+
+\IEEEPARstart{A}{utomated} visual inspection of textured surfaces (fabrics, tiles, metal meshes) suffers from a data problem: defects are rare, diverse and expensive to annotate at pixel level, whereas defect-free images are abundant. Unsupervised anomaly detection~\cite{roth2022} sidesteps the lack of labels but localises defects only coarsely; self-supervised methods~\cite{zavrtanik2021,li2021} instead train a segmenter on \emph{simulated anomalies} pasted onto normal images. The quality and diversity of these simulated anomalies then directly bound the performance on real defects.
+
+This project (sheet 03, \emph{IndustryGuard Gen}) investigates whether a \textbf{conditional inpainting diffusion model trained from scratch} can synthesise plausible defects \emph{only} inside a region designated by a mask, without altering the healthy area, and whether these defects help a segmenter detect \emph{real} defects. We address three research questions:
+\begin{enumerate}[label=\textbf{Q\arabic*}]
+\item Do the proposed losses (out-of-mask preservation, in-mask loss weighting) improve the generator's fidelity to its spatial instruction?
+\item Does the DDPM add value (diversity, blending with the texture) over the procedural operator that supervises it?
+\item Do DDPM defects improve the segmentation of real MVTec AD defects compared with procedural defects alone and with classical augmentation, at equal budget?
+\end{enumerate}
+We follow \textbf{variant P} of the project sheet (procedural supervision, all real defects reserved for evaluation). It is the strictest variant with respect to data leakage, but it makes Q2 central: the DDPM learns the distribution of procedural defects, and its added value must be \emph{demonstrated, not assumed}.
+
+\paragraph*{Contributions} (i) A complete reproducible pipeline (frozen splits, documented procedural operator, conditional DDPM A/B/C, downstream segmenter, multi-seed evaluation with bootstrap CIs); (ii) an ablation study of the two generator losses; (iii) an honest evaluation of the downstream utility on real defects of two texture categories, including negative results.
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph*{Diffusion models} DDPMs~\cite{ho2020} learn to invert a progressive Gaussian noising process; the cosine schedule~\cite{nichol2021} improves training at low resolution and DDIM~\cite{song2021} accelerates sampling. For inpainting, RePaint~\cite{lugmayr2022} conditions an unconditional model at inference time, whereas Palette~\cite{saharia2022} trains an image-to-image model whose input concatenates the observed image---the approach we follow, adding the mask as an extra channel.
+
+\paragraph*{Simulated anomalies for inspection} CutPaste~\cite{li2021} pastes patches of the image itself; DR{\AE}M~\cite{zavrtanik2021} blends external textures inside Perlin-noise masks and trains a discriminative segmenter. These operators are fast but not very realistic. \emph{Defect generation}: DFMGAN~\cite{duan2023} and AnomalyDiffusion~\cite{hu2024} learn to generate defects from a few real examples (few-shot protocol, variant F of the sheet); they rely on large pretrained models, which the sheet excludes here. Our setting is more constrained: a generator trained from scratch, on a consumer GPU, without any real defect.

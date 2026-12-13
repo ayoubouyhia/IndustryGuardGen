@@ -1,0 +1,23 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph*{What the generator learns} In variant P, the DDPM is trained to imitate a procedural operator. It successfully learns the \emph{spatial} part of the task: defects stay inside the mask, and the preservation loss makes this even stricter. The B/C ablation shows a real trade-off between locality and defect strength: penalising out-of-mask changes alone pushes the model towards timid defects, and re-weighting the in-mask denoising loss is needed to restore their intensity. This is a transferable lesson for any masked generation task where the region of interest covers a small part of the image.
+
+\paragraph*{Why the downstream gain is small} The DDPM samples are, by construction, an \emph{approximation} of the procedural distribution: fainter, less diverse (lower LPIPS), but more blended with the texture. A segmenter trained on them therefore sees softer, harder-to-detect examples. This is useful when real defects are themselves diffuse and low-contrast (grid \emph{glue}, \emph{bent}; tile \emph{glue strip}, \emph{gray stroke} after augmentation) and harmful when the procedural baseline is already well matched to the real defects (tile). The best configuration on grid uses a \emph{small} ratio (25\,\%) on top of classical augmentation: DDPM samples work as a complementary ``hard-example'' augmentation, not as a replacement for the procedural operator.
+
+\paragraph*{Answer to the research questions} \textbf{Q1}: yes; B lowers the out-of-mask error by $\approx$35\,\%, C keeps most of this gain while restoring defect intensity and diversity. \textbf{Q2}: only partially; the DDPM adds realistic blending but \emph{less} diversity than its supervisor. \textbf{Q3}: no consistent gain. DDPM defects significantly improve grid segmentation over classical augmentation at a 25\,\% ratio, but do not beat the procedural baseline in a statistically clear way, and they degrade tile. Following the sheet, this absence of a general gain is reported as a result.
+
+\section{Limitations}
+\label{sec:limits}
+\begin{itemize}
+\item \textbf{Supervision ceiling (variant P)}: the generator never sees a real defect; its value is bounded by the realism of the procedural operator, as anticipated by the project sheet. The few-shot variant F would test whether real defect statistics can be learnt.
+\item \textbf{Small budget}: 1.63\,M parameters, 2000 iterations, $64\times64$ patches, and a \textbf{single generator seed} (declared limitation). Larger models and longer training would likely produce stronger defects; this was not possible on our hardware within the deadline.
+\item \textbf{Data equity}: one generator is trained on the training images of both categories, while each segmenter only uses its own category. The generator therefore sees more real (healthy) images than each downstream model. These are normal images of another texture, never defects, but this departs from the equity rule of the common protocol.
+\item \textbf{Resolution}: images are downsampled to 256\,px, which removes thin details (grid \emph{bent}, \emph{thread}) and limits IoU for all methods.
+\item \textbf{Statistics}: 3 seeds and 78/117 test images per category give wide intervals; the ensemble CI is computed on seed-averaged maps at $64\times64$ and is optimistic relative to single models.
+\item \textbf{Evaluation network}: LPIPS and the memorisation check rely on ImageNet AlexNet features, which are not tuned to industrial textures.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+We built IndustryGuard Gen, a conditional inpainting DDPM trained from scratch that generates localised defects on MVTec AD textures, and evaluated it on real defects with a leakage-free protocol (frozen splits, validation-only thresholds, 3 seeds, bootstrap CIs). The out-of-mask preservation loss improves locality but weakens defects; adding an in-mask loss weighting gives the best compromise. Downstream, DDPM defects are a useful complement to classical augmentation on grid at a low ratio, but they do not outperform a well-designed procedural operator, and they hurt on tile. Future work: few-shot supervision with real defects (variant F), texture-wide masks for \emph{rough}-like anomalies, higher resolution, and several generator seeds.

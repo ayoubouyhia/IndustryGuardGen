@@ -1,0 +1,107 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{Generator: ablation A / B / C}
+
+Fig.~\ref{fig:curves} shows the training losses and Table~\ref{tab:gen} the generator metrics on unseen validation patches. Fig.~\ref{fig:gen} compares the three variants on identical $(x,m)$ pairs.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/curves.pdf}
+\caption{Training curves of the three generator variants (moving average over 5 logs). The preservation loss is only optimised by B and C.}
+\label{fig:curves}
+\end{figure}
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Generator metrics on validation patches (128 pairs per category and mask family). Out-MAE: mean absolute error outside the mask (raw output, $[0,1]$ scale, lower is better). In-int.: mean absolute change inside the mask. Div.: pairwise in-mask $L_1$ distance between 8 samples of the same $(x,m)$. Dup.: \% of pixel-space near-duplicates w.r.t.\ a bank of 1024 training procedural defects.}
+\label{tab:gen}
+\begin{tabular}{lllccccc}
+\toprule
+Model & Cat. & Mask & Out-MAE$\downarrow$ & In-int. & Div. $L_1$ & LPIPS div. & Dup.\,\%\\
+\midrule
+\csname @@input\endcsname tables/gen_metrics.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/gen_grid.pdf}\hfill
+\includegraphics[width=0.49\textwidth]{figures/gen_tile.pdf}
+\caption{Generated defects on unseen validation patches (left: grid, right: tile). Same healthy patch and mask for every column; the last column shows $|$DDPM-C$-x|$ (amplified $\times3$): changes are confined to the mask.}
+\label{fig:gen}
+\end{figure*}
+
+\paragraph*{Q1 -- spatial fidelity} All three variants keep the image almost intact outside the mask (Out-MAE between 0.009 and 0.019, i.e.\ 2--5 grey levels on average, without any paste-back). The \textbf{preservation loss (B) reduces the out-of-mask error by about 35\,\%} with respect to A (e.g.\ grid/lines: 0.0189$\rightarrow$0.0123; tile/blobs: 0.0128$\rightarrow$0.0087). However, B also \emph{weakens} the defects: in-mask intensity drops (grid/lines 0.176$\rightarrow$0.130) and diversity collapses (LPIPS 0.029$\rightarrow$0.017). The model learns that ``changing little'' is a cheap way to lower its total loss. \textbf{In-mask weighting (C) corrects this trade-off}: intensity rises to the level of the procedural operator (grid/lines 0.255 vs.\ 0.221; tile/lines 0.227 vs.\ 0.198) and diversity is the highest of the three variants (LPIPS 0.061--0.123), while the out-of-mask error stays below A's (0.011--0.018). C is therefore the best compromise between locality and defect strength.
+
+\paragraph*{Q2 -- value over the procedural operator} The DDPM does \emph{not} exceed the procedural operator on diversity: pairwise in-mask $L_1$ and LPIPS of DDPM-C remain below those of 8 procedural draws on the same $(x,m)$ (e.g.\ tile/blobs LPIPS 0.123 vs.\ 0.195; grid/blobs 0.066 vs.\ 0.127). Qualitatively (Figs.~\ref{fig:gen} and~\ref{fig:div}), DDPM defects are less uniform: colour and opacity vary within the mask, and part of the underlying grid or tile pattern is preserved, whereas procedural defects are flat. This blending is the main qualitative difference, but our diversity metrics do not capture it.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/diversity.pdf}
+\caption{Diversity: 8 DDPM-C samples for the same mask and healthy patch (top: grid, bottom: tile).}
+\label{fig:div}
+\end{figure}
+
+\subsection{Memorisation and leakage control}
+\label{sec:mem}
+No test image is used by any generator or segmenter, and the splits are disjoint per image (Section~\ref{sec:data}). In feature space (AlexNet convolutional features, cosine distance, evaluation-only network), the nearest-neighbour distance between 280 DDPM outputs per variant and a bank of 2048 training procedural defects is on average 0.21--0.23 (grid) and 0.28--0.29 (tile), close to the validation reference (0.24 and 0.30). With a near-duplicate threshold set at the 1st percentile of validation distances, the near-duplicate rate is 3.6--6.4\,\% (grid) and 3.9--5.0\,\% (tile), DDPM-C being the lowest in both categories. These rates exceed the 1\,\% expected by construction because 256 of the 280 samples are conditioned on \emph{training} patches that also populate the bank: the out-of-mask texture is then shared by design. The nearest-neighbour grid (Fig.~\ref{fig:nn}) shows different patches and different defects, i.e.\ no copying.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/nn_grid.pdf}
+\caption{DDPM-C outputs and their nearest training neighbour in AlexNet feature space.}
+\label{fig:nn}
+\end{figure}
+
+\subsection{Downstream utility (real MVTec AD defects)}
+
+Table~\ref{tab:seg} reports the segmentation results on the real test set, Table~\ref{tab:pertype} the results per defect type, and Fig.~\ref{fig:seg} qualitative maps.
+
+\begin{table*}[t]
+\centering\small
+\caption{Segmentation of real defects (official MVTec AD test set, never used for training or tuning). Mean $\pm$ std over 3 seeds. Ensemble: pixel AUROC of the seed-averaged probability maps at $64\times64$, with 95\,\% bootstrap CI over test images (300 resamplings). IoU at the threshold selected on validation. All conditions use the same healthy images, architecture and budget (1000 iterations).}
+\label{tab:seg}
+\begin{tabular}{lcccc}
+\toprule
+Training data & Pixel AUROC (mean $\pm$ std) & Ensemble pixel AUROC [95\,\% CI] & Image AUROC & Defect IoU\\
+\csname @@input\endcsname tables/seg_main.tex
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\paragraph*{grid} All models detect defective images well (image AUROC 0.95--1.00), but localisation is hard (IoU 0.16--0.22), because thin real defects (bent wires, threads) lose detail at 256\,px. Adding DDPM-C defects to the procedural ones (C) gives the best image AUROC (0.999 vs.\ 0.981) and IoU (0.218 vs.\ 0.211), and its ensemble pixel AUROC (0.907 [0.886, 0.929]) exceeds the baseline (0.871 [0.843, 0.899]); however, the intervals \emph{overlap} and the per-seed means are equal within one standard deviation (0.783 vs.\ 0.773). Combined with classical augmentation, a \textbf{25\,\% DDPM-C ratio gives the best pixel AUROC} (0.828$\pm$0.020; ensemble 0.919 [0.900, 0.939]), with an interval \textbf{disjoint from the classical-augmentation condition B} (0.867 [0.838, 0.896]). The 50\,\% ratio is worse and unstable (std 0.081): too many DDPM defects, fainter than the procedural ones, seem to dilute the training signal.
+
+\paragraph*{tile} The procedural baseline A is already very strong (pixel AUROC 0.900, ensemble 0.972 [0.965, 0.978], image AUROC 1.000) and \textbf{no condition improves it}: A + DDPM-C is significantly lower in ensemble AUROC (0.941 [0.928, 0.953]) with the same IoU (0.442 vs.\ 0.439). Classical augmentation \emph{hurts} on tile (0.832; IoU 0.300), probably because photometric jitter makes stains and grey strokes less separable from the background. On top of B, DDPM-C at 50\,\% partially recovers IoU (0.358) and ensemble AUROC (0.934 vs.\ 0.924), with overlapping intervals.
+
+\paragraph*{Generator variant} Downstream, the baseline generator DDPM-A is as useful as DDPM-C at equal ratio (grid 0.831 vs.\ 0.789; tile 0.831 vs.\ 0.830, overlapping intervals). The improvements of C on locality and diversity do not translate into a measurable downstream gain within our budget.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Per defect type (mean over 3 seeds): pixel AUROC and IoU for A (procedural), B (+ classical aug.) and C' (B + DDPM-C 50\,\%).}
+\label{tab:pertype}
+\begin{tabular}{llccccccc}
+\toprule
+ & & & \multicolumn{3}{c}{Pixel AUROC} & \multicolumn{3}{c}{IoU}\\
+\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+Cat. & Defect & $n$ & A & B & C' & A & B & C'\\
+\midrule
+\csname @@input\endcsname tables/seg_per_type.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Per defect type} On grid, DDPM defects help most on \emph{glue} (pixel AUROC 0.676$\rightarrow$0.782) and \emph{bent} (0.680$\rightarrow$0.720), i.e.\ diffuse or low-contrast defects closer to the blended DDPM samples; \emph{metal contamination} and \emph{broken} are unchanged. On tile, C' recovers most of what B loses on \emph{glue strip} (IoU 0.423$\rightarrow$0.623) and \emph{gray stroke} (0.163$\rightarrow$0.392), but \emph{rough} (a texture change, not a localised stain) remains the hardest type for every model (IoU $\leq$0.15), as our procedural masks never model texture-wide alterations.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/seg_grid.pdf}\\[2pt]
+\includegraphics[width=\linewidth]{figures/seg_tile.pdf}
+\caption{One real test image per defect type (top: grid, bottom: tile), ground truth and seed-averaged probability maps for A, B and B+DDPM-C. Failures include missed thin bent wires on grid and the diffuse \emph{rough} type on tile.}
+\label{fig:seg}
+\end{figure}
+
+\paragraph*{Compute budget} All experiments ran on a single Apple M2 laptop GPU (PyTorch MPS): generator training 1.5\,h in total (A 28\,min, B 25\,min, C 35\,min, partly concurrent with other jobs), sampling and generator metrics 0.7\,h (0.30\,s per $64\times64$ sample with 50 DDIM steps), 36 segmenter trainings 1.5\,h; about 3.7 GPU-hours overall.

@@ -1,0 +1,8 @@
+data/
+.venv/
+outputs/gen/*/*.npz
+outputs/seg/**/*.npy
+*.pyc
+__pycache__/
+.DS_Store
+IndustryGuardGen_overleaf/

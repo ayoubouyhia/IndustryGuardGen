@@ -1,0 +1,77 @@
+\section{Data and Protocol}
+\label{sec:data}
+
+\paragraph*{Dataset} We use MVTec AD~\cite{bergmann2019,bergmann2021}, restricted to two texture categories as recommended by the sheet: \textbf{grid} (metal mesh, grayscale, 1024\,px) and \textbf{tile} (ceramic tile, RGB, 840\,px). All images are converted to RGB and resized to $256\times256$ (Lanczos); ground-truth masks are resized with nearest-neighbour interpolation. The generator and the segmenter are trained on $64\times64$ patches (recommended resolution: 64--128\,px). MVTec AD is licensed CC BY-NC-SA 4.0; source images are not redistributed (only a download script is provided).
+
+\paragraph*{Splits frozen before any synthesis} The official defect-free training set is split \emph{per image} into train (85\,\%) and validation (15\,\%) with a fixed seed; the file lists are versioned (\texttt{data/splits.json}). The official test set (normal and defective images) is reserved for the final evaluation. We follow \textbf{variant P (procedural)}: no real defect is ever seen by the generator or the segmenter, nor used to tune a threshold or a hyper-parameter. An empty-intersection check between the lists is run when the splits are created (Table~\ref{tab:splits}).
+
+\begin{table}[t]
+\centering\small
+\caption{Number of images per split. The test set contains normal and defective images.}
+\label{tab:splits}
+\begin{tabular}{lcccc}
+\toprule
+Category & Train & Val & Test normal & Test defect\\
+\midrule
+grid & 224 & 40 & 21 & 57\\
+tile & 196 & 34 & 33 & 84\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph*{Procedural defects} Two mask families are generated (Fig.~\ref{fig:masks}): \emph{thin lines} (1--3 polylines of 2--4 segments, width 1--3\,px, length 12--40\,px) and \emph{blobs} (1--3 irregular polygons of radius 4--13\,px, smoothed and re-thresholded). The procedural operator $P(x,m)$ blends, inside $m$ only, the healthy texture with a randomly drawn target (darkening $\in[0,0.25]$, brightening $\in[0.75,1]$ or random tint), a smoothed Gaussian noise ($\sigma\in[0.02,0.12]$) and, with probability 0.4, a blurred version of the texture (pattern loss). The blending coefficient is a Gaussian blur of the mask clipped by $m$ and multiplied by an opacity $\in[0.6,1]$: \textbf{the output is strictly identical to $x$ outside $m$}. Visual inspection of samples confirmed the image/mask correspondence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/masks.pdf}
+\caption{Mask families (top) and corresponding procedural defects (bottom) on $64\times64$ grid and tile patches.}
+\label{fig:masks}
+\end{figure}
+
+\section{Method}
+\label{sec:method}
+
+\paragraph*{Conditional inpainting diffusion} Let $x$ be a healthy patch, $m$ a binary mask and $y=P(x,m)$ the defective target. We learn $p_\theta(y\mid x,m)$ with a DDPM~\cite{ho2020} \textbf{trained from scratch}. The forward process is $y_t=\sqrt{\bar\alpha_t}\,y+\sqrt{1-\bar\alpha_t}\,\epsilon$ with a cosine schedule~\cite{nichol2021} ($T=1000$). The network $\epsilon_\theta$ receives the channel-wise concatenation $[y_t, x, m]$ (7 channels) and the timestep $t$ (sinusoidal embedding), as in Palette~\cite{saharia2022}. Sampling uses DDIM~\cite{song2021} with 50 steps and $\eta=1$ (stochastic, to preserve diversity).
+
+\paragraph*{Architecture} A 3-level U-Net~\cite{ronneberger2015} (32, 64, 64 channels), 2 residual blocks per level (GroupNorm, SiLU, timestep injection, dropout 0.1), self-attention at $16\times16$ and in the bottleneck: \textbf{1.63\,M parameters} (Fig.~\ref{fig:archi}). This size is dictated by the budget: an 18.5\,M-parameter U-Net ran at 1.2\,s/iteration on our GPU (Apple M2, PyTorch MPS), which was incompatible with training three variants within the deadline (fallback rule of the sheet).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=3mm,
+  box/.style={draw, rounded corners=2pt, minimum height=5mm, align=center, fill=#1},
+  box/.default=white, >={Stealth[length=1.6mm]}]
+\node[box=orange!15] (yt) {$y_t$ (3)};
+\node[box=green!12, below=1mm of yt] (x) {healthy $x$ (3)};
+\node[box=gray!15, below=1mm of x] (m) {mask $m$ (1)};
+\node[box=blue!8, right=6mm of x, minimum height=17mm, text width=19mm] (unet) {U-Net\\ 32-64-64 ch.\\ attn. $16^2$\\ 1.63\,M param.};
+\node[box=gray!8, above=2mm of unet] (t) {step $t$ $\rightarrow$ emb.};
+\node[box=orange!15, right=5mm of unet] (eps) {$\hat\epsilon$ (3)};
+\node[box=red!8, below=5mm of eps, text width=27mm] (loss) {A: $\|\epsilon-\hat\epsilon\|^2$\\ B: + $\lambda\bar\alpha_t\|(1-m)(\hat y_0-x)\|_1$\\ C: + weight $1+\alpha\,m$};
+\draw[->] (yt.east) -- (unet.west |- yt.east);
+\draw[->] (x) -- (unet);
+\draw[->] (m.east) -- (unet.west |- m.east);
+\draw[->] (t) -- (unet);
+\draw[->] (unet) -- (eps);
+\draw[->, dashed] (eps) -- (loss);
+\end{tikzpicture}
+\caption{Conditional generator: the healthy image and the mask are concatenated to the input channels; variants A/B/C differ only by their loss.}
+\label{fig:archi}
+\end{figure}
+
+\paragraph*{Variants (required work)}
+\begin{itemize}
+\item \textbf{(A) Baseline}: standard noise-prediction loss $\mathcal{L}_A=\mathbb{E}\|\epsilon-\epsilon_\theta([y_t,x,m],t)\|^2$.
+\item \textbf{(B) + out-of-mask preservation}: we reconstruct $\hat y_0=(y_t-\sqrt{1-\bar\alpha_t}\,\hat\epsilon)/\sqrt{\bar\alpha_t}$ and add $\mathcal{L}_{pres}=\lambda\,\bar\alpha_t\,\|(1-m)\odot(\mathrm{clip}(\hat y_0)-x)\|_1$, normalised by the out-of-mask area ($\lambda=1$). Weighting by $\bar\alpha_t$ avoids penalising very noisy steps where $\hat y_0$ is uninformative.
+\item \textbf{(C) + in-mask weighting}: the denoising loss becomes $\sum w\,(\epsilon-\hat\epsilon)^2/\sum w$ with $w=1+\alpha\,m$, $\alpha=4$, to compensate for the mask covering only a few percent of the patch.
+\end{itemize}
+The three variants share the architecture, the seed, the data stream (pairs generated on the fly from the same training images of both categories, same flips), the optimiser (AdamW, lr $2\cdot10^{-4}$, 300-step warm-up, gradient clipping 1.0), the exponential moving average of weights (EMA 0.999) and the budget: 2000 iterations with batches of 32. A single model is trained for both categories (the conditioning on $x$ carries the texture information).
+
+\paragraph*{Downstream model} A light binary segmenter (4-level U-Net, 16--128 channels, BatchNorm, 0.49\,M parameters) is trained \emph{per category} on $64\times64$ patches with BCE + Dice loss, 1000 iterations with batches of 32 (Adam, lr $10^{-3}$, cosine schedule). Half of the patches are normal (empty mask), the other half carry a defect. Following the sheet, conditions share the budget and the healthy images:
+\begin{itemize}
+\item \textbf{(A)} normal images + procedural defects;
+\item \textbf{(B)} A + classical augmentation ($90^\circ$ rotations, flips, photometric gain/bias, noise);
+\item \textbf{(C)} A + DDPM defects: a fraction $r$ of the defective patches comes from a pool of 768 DDPM-C outputs generated on \emph{train} patches; (C') same starting from B. We study two ratios $r\in\{0.25, 0.5\}$ and a control with the baseline generator DDPM-A.
+\end{itemize}
+Each condition is trained with \textbf{3 seeds}. The binarisation threshold is selected on \emph{validation} (validation normal images at 256\,px with 0 to 2 inserted procedural defects, threshold maximising IoU), never on the test set.
+
+\paragraph*{Metrics} \emph{Downstream} (real test set, fully convolutional inference at 256\,px): pixel AUROC, image AUROC (score = mean of the top 1\,\% pixel probabilities), defect IoU at the validation threshold, and the same metrics per defect type. Mean $\pm$ standard deviation over 3 seeds, and 95\,\% bootstrap confidence interval~\cite{efron1994} (300 resamplings of the test images, maps averaged over seeds and downsampled to $64^2$). \emph{Generator} (unseen validation patches): mean absolute error outside the mask on the raw output (no paste-back), defect intensity inside the mask, diversity (mean pairwise in-mask $L_1$ distance and LPIPS~\cite{zhang2018} between 8 samples of the same $(x,m)$, compared with 8 draws of the procedural operator), and memorisation control (Section~\ref{sec:mem}).

@@ -1,0 +1,59 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{newtxtext,newtxmath}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\fi
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{noitemsep,topsep=2pt,leftmargin=*}
+
+\markboth{EMSI Artificial Intelligence --- Visual Generative AI, December 2026}{IndustryGuard Gen}
+
+\begin{document}
+\title{IndustryGuard Gen: Localized Industrial Defect Generation with Conditional Inpainting Diffusion}
+\author{Ayoub, Anas, Aya, Habib and Safa%
+\thanks{AI \& Data Engineering track, EMSI. Visual Generative AI course, project sheet 03.}}
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Diffusion models, DDPM, conditional inpainting, defect generation, industrial visual inspection, MVTec AD, segmentation, data augmentation.
+\end{IEEEkeywords}
+
+\input{sections/body}
+
+\begin{thebibliography}{99}\small
+\bibitem{ho2020} J.~Ho, A.~Jain, P.~Abbeel. \emph{Denoising Diffusion Probabilistic Models}. NeurIPS, 2020.
+\bibitem{song2021} J.~Song, C.~Meng, S.~Ermon. \emph{Denoising Diffusion Implicit Models}. ICLR, 2021.
+\bibitem{nichol2021} A.~Nichol, P.~Dhariwal. \emph{Improved Denoising Diffusion Probabilistic Models}. ICML, 2021.
+\bibitem{bergmann2019} P.~Bergmann, M.~Fauser, D.~Sattlegger, C.~Steger. \emph{MVTec AD -- A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection}. CVPR, 2019.
+\bibitem{bergmann2021} P.~Bergmann, K.~Batzner, M.~Fauser, D.~Sattlegger, C.~Steger. \emph{The MVTec Anomaly Detection Dataset: A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection}. IJCV, 129:1038--1059, 2021.
+\bibitem{ronneberger2015} O.~Ronneberger, P.~Fischer, T.~Brox. \emph{U-Net: Convolutional Networks for Biomedical Image Segmentation}. MICCAI, 2015.
+\bibitem{lugmayr2022} A.~Lugmayr, M.~Danelljan, A.~Romero, F.~Yu, R.~Timofte, L.~Van Gool. \emph{RePaint: Inpainting using Denoising Diffusion Probabilistic Models}. CVPR, 2022.
+\bibitem{saharia2022} C.~Saharia et al. \emph{Palette: Image-to-Image Diffusion Models}. SIGGRAPH, 2022.
+\bibitem{zavrtanik2021} V.~Zavrtanik, M.~Kristan, D.~Sko\v{c}aj. \emph{DR{\AE}M -- A Discriminatively Trained Reconstruction Embedding for Surface Anomaly Detection}. ICCV, 2021.
+\bibitem{li2021} C.-L.~Li, K.~Sohn, J.~Yoon, T.~Pfister. \emph{CutPaste: Self-Supervised Learning for Anomaly Detection and Localization}. CVPR, 2021.
+\bibitem{duan2023} Y.~Duan, Y.~Hong, L.~Niu, L.~Zhang. \emph{Few-Shot Defect Image Generation via Defect-Aware Feature Manipulation}. AAAI, 2023.
+\bibitem{hu2024} T.~Hu et al. \emph{AnomalyDiffusion: Few-Shot Anomaly Image Generation with Diffusion Model}. AAAI, 2024.
+\bibitem{roth2022} K.~Roth, L.~Pemula, J.~Zepeda, B.~Sch\"olkopf, T.~Brox, P.~Gehler. \emph{Towards Total Recall in Industrial Anomaly Detection}. CVPR, 2022.
+\bibitem{zhang2018} R.~Zhang, P.~Isola, A.~Efros, E.~Shechtman, O.~Wang. \emph{The Unreasonable Effectiveness of Deep Features as a Perceptual Metric}. CVPR, 2018.
+\bibitem{efron1994} B.~Efron, R.~Tibshirani. \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1994.
+\end{thebibliography}
+
+\end{document}

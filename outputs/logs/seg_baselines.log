@@ -1,0 +1,12 @@
+{"train_sec": 119.32578206062317, "threshold": 0.7, "val_iou": 0.9093087672341352, "pixel_auroc": 0.7448321727951364, "image_auroc": 0.9774436090225563, "iou": 0.21503064452352708, "tag": "proc", "cat": "grid"}
+{"train_sec": 122.61271095275879, "threshold": 0.7, "val_iou": 0.8709273182957393, "pixel_auroc": 0.7430300545412065, "image_auroc": 0.9273182957393484, "iou": 0.15348940474134742, "tag": "proc_aug", "cat": "grid"}
+{"train_sec": 105.75185108184814, "threshold": 0.75, "val_iou": 0.9073949454164797, "pixel_auroc": 0.8662931706454093, "image_auroc": 1.0, "iou": 0.42900189711380843, "tag": "proc", "cat": "tile"}
+{"train_sec": 119.6417441368103, "threshold": 0.7999999999999999, "val_iou": 0.8903375932629091, "pixel_auroc": 0.8380274886473222, "image_auroc": 0.9971139971139971, "iou": 0.3623214831677552, "tag": "proc_aug", "cat": "tile"}
+{"train_sec": 123.8116819858551, "threshold": 0.7999999999999999, "val_iou": 0.9118487238402783, "pixel_auroc": 0.7755993930299032, "image_auroc": 0.9824561403508771, "iou": 0.21788886494768847, "tag": "proc", "cat": "grid"}
+{"train_sec": 102.74041295051575, "threshold": 0.7, "val_iou": 0.8898396380313337, "pixel_auroc": 0.8261746238979062, "image_auroc": 0.9573934837092732, "iou": 0.16586949094636147, "tag": "proc_aug", "cat": "grid"}
+{"train_sec": 115.26186108589172, "threshold": 0.85, "val_iou": 0.9106629318394024, "pixel_auroc": 0.9295979935115645, "image_auroc": 1.0, "iou": 0.42546630759538906, "tag": "proc", "cat": "tile"}
+{"train_sec": 122.55326294898987, "threshold": 0.65, "val_iou": 0.9095204169635157, "pixel_auroc": 0.8017666614107695, "image_auroc": 0.9985569985569985, "iou": 0.262929508269279, "tag": "proc_aug", "cat": "tile"}
+{"train_sec": 118.07786989212036, "threshold": 0.7999999999999999, "val_iou": 0.9201074079924183, "pixel_auroc": 0.7973524649104671, "image_auroc": 0.9824561403508771, "iou": 0.20069135802469135, "tag": "proc", "cat": "grid"}
+{"train_sec": 134.96596932411194, "threshold": 0.6, "val_iou": 0.8930020755243022, "pixel_auroc": 0.7890089298459996, "image_auroc": 0.9624060150375939, "iou": 0.15388581002706533, "tag": "proc_aug", "cat": "grid"}
+{"train_sec": 128.25225377082825, "threshold": 0.7, "val_iou": 0.9105818917097281, "pixel_auroc": 0.9043924143935904, "image_auroc": 1.0, "iou": 0.46328690315561993, "tag": "proc", "cat": "tile"}
+{"train_sec": 131.70542883872986, "threshold": 0.75, "val_iou": 0.8921894241892749, "pixel_auroc": 0.8564084797440827, "image_auroc": 0.9866522366522367, "iou": 0.2743165749036858, "tag": "proc_aug", "cat": "tile"}

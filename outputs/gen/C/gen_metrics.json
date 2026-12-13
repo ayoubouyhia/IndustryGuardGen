@@ -1,0 +1,68 @@
+{
+ "variant": "C",
+ "steps": 50,
+ "eta": 1.0,
+ "grid": {
+  "sec_per_image": 0.3027140637859702,
+  "lines": {
+   "out_mask_mae": 0.017677869647741318,
+   "out_mask_mae_std": 0.009236632846295834,
+   "in_mask_intensity": 0.2552315294742584,
+   "proc_in_mask_intensity": 0.22138231992721558,
+   "div_l1_ddpm": 0.2645813962444663,
+   "div_l1_proc": 0.2920767068862915,
+   "lpips_ddpm": 0.06105743919033557,
+   "lpips_proc": 0.05285353580256924,
+   "nn_dist_ddpm": 0.1349125282204699,
+   "nn_dist_proc": 0.13012435362638408,
+   "near_dup_threshold": 0.09327828430266756,
+   "near_dup_rate": 0.0078125
+  },
+  "blobs": {
+   "out_mask_mae": 0.014202170073986053,
+   "out_mask_mae_std": 0.007417755667120218,
+   "in_mask_intensity": 0.19124439358711243,
+   "proc_in_mask_intensity": 0.2174716740846634,
+   "div_l1_ddpm": 0.19442893005907536,
+   "div_l1_proc": 0.26756373420357704,
+   "lpips_ddpm": 0.06610847276169807,
+   "lpips_proc": 0.1274958187714219,
+   "nn_dist_ddpm": 0.14669296338353913,
+   "nn_dist_proc": 0.14967694373694457,
+   "near_dup_threshold": 0.10368071044000367,
+   "near_dup_rate": 0.015625
+  }
+ },
+ "tile": {
+  "sec_per_image": 0.3040550757820408,
+  "lines": {
+   "out_mask_mae": 0.012930160388350487,
+   "out_mask_mae_std": 0.005389177706092596,
+   "in_mask_intensity": 0.22653557360172272,
+   "proc_in_mask_intensity": 0.19831007719039917,
+   "div_l1_ddpm": 0.2908082287758589,
+   "div_l1_proc": 0.2933428166434169,
+   "lpips_ddpm": 0.09262586798286065,
+   "lpips_proc": 0.08569091191748157,
+   "nn_dist_ddpm": 0.15071782780176146,
+   "nn_dist_proc": 0.14937937519625188,
+   "near_dup_threshold": 0.13408980952225322,
+   "near_dup_rate": 0.0078125
+  },
+  "blobs": {
+   "out_mask_mae": 0.01085292361676693,
+   "out_mask_mae_std": 0.0044530532322824,
+   "in_mask_intensity": 0.18147355318069458,
+   "proc_in_mask_intensity": 0.21192535758018494,
+   "div_l1_ddpm": 0.24173501692712307,
+   "div_l1_proc": 0.28517882619053125,
+   "lpips_ddpm": 0.12252580537460744,
+   "lpips_proc": 0.19535574968904257,
+   "nn_dist_ddpm": 0.1523144121488627,
+   "nn_dist_proc": 0.15859268066556825,
+   "near_dup_threshold": 0.13557518043814132,
+   "near_dup_rate": 0.015625
+  }
+ },
+ "seconds": 841.7554910182953
+}

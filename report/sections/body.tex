@@ -1,0 +1,17 @@
+\input{sections/intro}
+\input{sections/method}
+\input{sections/results}
+\input{sections/discussion}
+
+\section*{Author Contributions}
+\noindent\textit{Proposed split, to be adjusted by the group before submission.}
+\begin{itemize}
+\item \textbf{Ayoub}: coordination, DDPM generator (architecture, variants A/B/C, training), Method section.
+\item \textbf{Anas}: MVTec AD data, frozen splits, procedural operator and mask families, leakage control.
+\item \textbf{Aya}: downstream segmenter, evaluation protocol (seeds, validation threshold, bootstrap CIs).
+\item \textbf{Habib}: pool generation, generator metrics (out-of-mask error, diversity, LPIPS, near-duplicates), figures.
+\item \textbf{Safa}: related work, introduction and discussion, data card, proofreading.
+\end{itemize}
+
+\section*{Reproducibility and AI-Assistance Statement}
+Code, configurations, splits (\texttt{data/splits.json}), training logs, EMA checkpoints and per-seed results are provided in the repository (\texttt{README.md}, \texttt{run\_all.sh}). Hardware: Apple M2 (16\,GB, PyTorch MPS). MVTec AD images are not redistributed. The code and a first draft of this article were produced with the assistance of a generative AI tool (declared in the README), then executed and checked by the group; all numbers come from the repository scripts.
