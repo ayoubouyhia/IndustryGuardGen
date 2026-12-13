@@ -7,7 +7,7 @@ Fig.~\ref{fig:curves} shows the training losses and Table~\ref{tab:gen} the gene
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/curves.pdf}
+\includegraphics[width=0.92\linewidth]{figures/curves.pdf}
 \caption{Training curves of the three generator variants (moving average over 5 logs). The preservation loss is only optimised by B and C.}
 \label{fig:curves}
 \end{figure}
@@ -40,7 +40,7 @@ Model & Cat. & Mask & Out-MAE$\downarrow$ & In-int. & Div. $L_1$ & LPIPS div. & 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/diversity.pdf}
+\includegraphics[width=0.9\linewidth]{figures/diversity.pdf}
 \caption{Diversity: 8 DDPM-C samples for the same mask and healthy patch (top: grid, bottom: tile).}
 \label{fig:div}
 \end{figure}
@@ -51,7 +51,7 @@ No test image is used by any generator or segmenter, and the splits are disjoint
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/nn_grid.pdf}
+\includegraphics[width=0.9\linewidth]{figures/nn_grid.pdf}
 \caption{DDPM-C outputs and their nearest training neighbour in AlexNet feature space.}
 \label{fig:nn}
 \end{figure}
