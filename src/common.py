@@ -54,6 +54,9 @@ def make_splits(val_frac=0.15, seed=0):
                 if f.endswith(".png") and not f.endswith("_mask.png"):
                     test.append(f"test/{c}/{d}/{f}")
         splits[c] = {"train": sorted(good[nv:]), "val": sorted(good[:nv]), "test": test}
+                # Contrôle des fuites : les trois partitions doivent être disjointes
+        tr, va, te = set(splits[c]["train"]), set(splits[c]["val"]), set(splits[c]["test"])
+        assert not (tr & va) and not (tr & te) and not (va & te), f"fuite entre partitions ({c})"
     os.makedirs(DATA, exist_ok=True)
     with open(os.path.join(DATA, "splits.json"), "w") as fh:
         json.dump(splits, fh, indent=1)
