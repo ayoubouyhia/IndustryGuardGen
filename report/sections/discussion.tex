@@ -16,6 +16,7 @@
 \item \textbf{Resolution}: images are downsampled to 256\,px, which removes thin details (grid \emph{bent}, \emph{thread}) and limits IoU for all methods.
 \item \textbf{Statistics}: 3 seeds and 78/117 test images per category give wide intervals; the ensemble CI is computed on seed-averaged maps at $64\times64$ and is optimistic relative to single models.
 \item \textbf{Evaluation network}: LPIPS and the memorisation check rely on ImageNet AlexNet features, which are not tuned to industrial textures.
+\item \textbf{Threshold calibration}: the binarisation threshold is selected on a validation set that only contains procedural defects, where the IoU reaches 0.85--0.90; on real test defects the IoU drops to 0.16--0.44, so this threshold is not well calibrated for real anomalies. This is a direct consequence of variant P (no real defect is available for tuning), and it is why threshold-free metrics such as AUROC are the most reliable indicators in this study.
 \end{itemize}
 
 \section{Conclusion}
