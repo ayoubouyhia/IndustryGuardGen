@@ -6,3 +6,4 @@ outputs/seg/**/*.npy
 __pycache__/
 .DS_Store
 IndustryGuardGen_overleaf/
+fiches_membres/
